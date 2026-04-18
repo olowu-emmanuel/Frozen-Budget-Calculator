@@ -1,76 +1,56 @@
-print("         FROZEN BUDGET CALCULATOR        ")
+print("        FROZEN BUDGET CALCULATOR    ")
 
 name = input("Enter your name: ")
+age = float(input("Enter your age: "))
 
-# --- AGE VERIFICATION ---
-while True:
-    try:
-        age = float(input("Enter your age: "))
-        if age < 18:
-            print("You are too young to use this calculator")
-            exit()
-        else:
-            print(f'Hello {name}! Welcome to Frozen budget calculator')
-            break
-    except ValueError:
-        print("Invalid input!!!, Please enter a valid number.")
-
-# --- INCOME ---
-print("\n--- INCOME ---")
-MonthlyIncome = float(input("Enter your Monthly Income: "))
-OtherIncome = float(input("Enter your Other Income: "))
-TotalIncome = MonthlyIncome + OtherIncome
-print(f"Total Income: {TotalIncome}")
-
-# --- EXPENSES (Dictionary Upgrade) ---
-print("\n--- EXPENSES ---")
-print("Enter your expenses. Type 'stop' when done.")
-
-expense_list = []  # We will store dictionaries inside this list
-
-while True:
-    item_name = input("Enter expense name (e.g. Rice): ")
-
-    if item_name.lower() == 'stop':
-        break
-
-    try:
-        price = float(input(f"Enter cost for {item_name}: "))
-
-        # --- THE BIG CHANGE IS HERE ---
-        # We create a dictionary (a package) for this item
-        item_data = {"name": item_name, "cost": price}
-
-        # We append the whole dictionary to the list
-        expense_list.append(item_data)
-        print(f"Recorded: {item_name} -> {price}")
-
-    except ValueError:
-        print("Invalid amount! Please enter numbers only.")
-
-# --- FINAL RECEIPT & CALCULATION ---
-print("\n" + "=" * 30)
-print(f"RECEIPT FOR {name.upper()}")
-print("=" * 30)
-
-TotalExpenses = 0  # Start at zero
-
-# We loop through our list of dictionaries
-for item in expense_list:
-    # 1. Print the details (We access data using the keys "name" and "cost")
-    print(f"{item['name']}:  {item['cost']}")
-
-    # 2. Add the cost to our total
-    TotalExpenses = TotalExpenses + item['cost']
-
-Balance = TotalIncome - TotalExpenses
-
-print("-" * 30)
-print(f"Total Expenses:   {TotalExpenses}")
-print(f"Remaining Balance: {Balance}")
-print("=" * 30)
-
-if Balance < 0:
-    print("Warning: You are in debt!")
+if age < 18:
+     print("You are too young to use this calculator.")
+     exit()
 else:
-    print("Great! You are within budget.")
+     print(f"Hello {name}! Welcome to FROZEN BUDGET CALCULATOR.")
+
+Num1 = float(input("\nEnter your starting number: "))
+
+while True:
+    print("\n             MENU           ")
+
+    print(
+          "1. Addition \n"
+          "2. Subtraction \n"
+          "3. Multiplication \n"
+          "4. Division \n"
+          "5. Reset (Start with a new number) \n"
+          "6. Exit "
+         )
+
+    choice = input("Enter your choice (1-6): ")
+
+    if choice in ["1", "2", "3", "4"]:
+        Num2 = float(input(f"Enter the number to operate on (Current Total: {Num1}): "))
+
+        if choice == "1":
+            Num1 = Num1 + Num2
+            print(f"--> The new total is: {Num1}")
+        elif choice == "2":
+            Num1 = Num1 - Num2
+            print(f"--> The new total is: {Num1}")
+        elif choice == "3":
+            Num1 = Num1 * Num2
+            print(f"--> The new total is: {Num1}")
+        elif choice == "4":
+            if Num2 == 0:
+                print("--> Error: Cannot divide by zero. Try again.")
+            else:
+                Num1 = Num1 / Num2
+                print(f"--> The new total is: {Num1}")
+
+    elif choice == "5":
+        print("\n--- Calculator Reset ---")
+        Num1 = float(input("Enter a new starting number: "))
+
+    elif choice == "6":
+        print("Thank you for using the FROZEN BUDGET CALCULATOR. Stay frozen!")
+        exit()
+
+    else:
+        print("Invalid choice. Please select a valid option from the menu.")
